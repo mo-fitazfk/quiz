@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Body Type Map</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f5f7fa;
+    color: #2d3748;
+    padding: 30px 20px;
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #1a202c;
+    font-size: 2.2em;
+  }
+  
+  .question-section {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 4px solid #667eea;
+  }
+  
+  .question-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 8px;
+  }
+  
+  .answer-card {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  
+  .answer-card:hover {
+    border-color: #667eea;
+    background: #edf2f7;
+    transform: translateX(5px);
+  }
+  
+  .answer-text {
+    font-size: 1em;
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  
+  .body-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  
+  .body-type-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .body-type-tag {
+    display: inline-block;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+  
+  .body-type-tag[data-type="Under-Activated"] {
+    background: #4299e1;
+  }
+  
+  .body-type-tag[data-type="Stressed & Overloaded"] {
+    background: #f56565;
+  }
+  
+  .body-type-tag[data-type="Hormone-Sensitive"] {
+    background: #b794f4;
+  }
+  
+  .body-type-tag[data-type="High-Performer"] {
+    background: #48bb78;
+  }
+  
+  .body-type-tag[data-type="Metabolically Efficient"] {
+    background: #38b2ac;
+  }
+  
+  .program-label {
+    font-size: 0.75em;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  
+  .program-label[data-program="Under-Activated"] {
+    color: #4299e1;
+  }
+  
+  .program-label[data-program="Stressed & Overloaded"] {
+    color: #f56565;
+  }
+  
+  .program-label[data-program="Hormone-Sensitive"] {
+    color: #b794f4;
+  }
+  
+  .program-label[data-program="High-Performer"] {
+    color: #48bb78;
+  }
+  
+  .program-label[data-program="Metabolically Efficient"] {
+    color: #38b2ac;
+  }
+  
+  .arrow {
+    display: inline-block;
+    margin: 0 8px;
+    color: #a0aec0;
+    font-size: 0.9em;
+  }
+  
+  .filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    padding: 10px 18px;
+    background: white;
+    border: 2px solid #cbd5e0;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #4a5568;
+    transition: all 0.2s;
+  }
+  
+  .filter-btn.active {
+    color: white;
+  }
+  
+  .filter-btn[data-type="Under-Activated"].active {
+    background: #4299e1;
+    border-color: #4299e1;
+  }
+  
+  .filter-btn[data-type="Stressed & Overloaded"].active {
+    background: #f56565;
+    border-color: #f56565;
+  }
+  
+  .filter-btn[data-type="Hormone-Sensitive"].active {
+    background: #b794f4;
+    border-color: #b794f4;
+  }
+  
+  .filter-btn[data-type="High-Performer"].active {
+    background: #48bb78;
+    border-color: #48bb78;
+  }
+  
+  .filter-btn[data-type="Metabolically Efficient"].active {
+    background: #38b2ac;
+    border-color: #38b2ac;
+  }
+  
+  .filter-btn[data-type="all"].active {
+    background: #667eea;
+    border-color: #667eea;
+  }
+  
+  .filter-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+  }
+  
+  .filter-btn[data-type="Under-Activated"]:hover {
+    border-color: #4299e1;
+    color: #4299e1;
+  }
+  
+  .filter-btn[data-type="Stressed & Overloaded"]:hover {
+    border-color: #f56565;
+    color: #f56565;
+  }
+  
+  .filter-btn[data-type="Hormone-Sensitive"]:hover {
+    border-color: #b794f4;
+    color: #b794f4;
+  }
+  
+  .filter-btn[data-type="High-Performer"]:hover {
+    border-color: #48bb78;
+    color: #48bb78;
+  }
+  
+  .filter-btn[data-type="Metabolically Efficient"]:hover {
+    border-color: #38b2ac;
+    color: #38b2ac;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .faded {
+    opacity: 0.3;
+  }
+  
+  .highlighted {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .highlighted[data-body-types*="Under-Activated"] {
+    border-color: #4299e1 !important;
+    background: #ebf8ff !important;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2) !important;
+  }
+  
+  .highlighted[data-body-types*="Stressed & Overloaded"] {
+    border-color: #f56565 !important;
+    background: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(245, 101, 101, 0.2) !important;
+  }
+  
+  .highlighted[data-body-types*="Hormone-Sensitive"] {
+    border-color: #b794f4 !important;
+    background: #faf5ff !important;
+    box-shadow: 0 0 0 3px rgba(183, 148, 244, 0.2) !important;
+  }
+  
+  .highlighted[data-body-types*="High-Performer"] {
+    border-color: #48bb78 !important;
+    background: #f0fff4 !important;
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.2) !important;
+  }
+  
+  .highlighted[data-body-types*="Metabolically Efficient"] {
+    border-color: #38b2ac !important;
+    background: #e6fffa !important;
+    box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.2) !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Quiz Body Type Map</h1>
+  
+  <div class="filter-buttons">
+    <button class="filter-btn" data-type="all" onclick="filterByBodyType('all')">Show All</button>
+    <button class="filter-btn" data-type="Under-Activated" onclick="filterByBodyType('Under-Activated')">Under-Activated</button>
+    <button class="filter-btn" data-type="Stressed & Overloaded" onclick="filterByBodyType('Stressed & Overloaded')">Stressed & Overloaded</button>
+    <button class="filter-btn" data-type="Hormone-Sensitive" onclick="filterByBodyType('Hormone-Sensitive')">Hormone-Sensitive</button>
+    <button class="filter-btn" data-type="High-Performer" onclick="filterByBodyType('High-Performer')">High-Performer</button>
+    <button class="filter-btn" data-type="Metabolically Efficient" onclick="filterByBodyType('Metabolically Efficient')">Metabolically Efficient</button>
+  </div>
+
+  <div class="question-section" data-question="1">
+    <div class="question-title">Q1: What's your current goal?</div>
+    <div class="answer-card" data-body-types="Under-Activated,Stressed & Overloaded">
+      <div class="answer-text">Lose body fat & tone</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Metabolically Efficient,High-Performer">
+      <div class="answer-text">Feel stronger and build lean muscle</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Hormone-Sensitive,Stressed & Overloaded">
+      <div class="answer-text">More energy & less stress</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">Returning after a break & rebuild gently</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Hormone-Sensitive,Under-Activated">
+      <div class="answer-text">Feel healthier & more confident</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-section" data-question="2">
+    <div class="question-title">Q2: How would you describe your energy levels lately?</div>
+    <div class="answer-card" data-body-types="Stressed & Overloaded,Hormone-Sensitive,Under-Activated">
+      <div class="answer-text">Constantly tired or feeling burnt out</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Hormone-Sensitive,Under-Activated,High-Performer,Metabolically Efficient">
+      <div class="answer-text">I'm pretty consistent and energised</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Stressed & Overloaded,Hormone-Sensitive,Under-Activated">
+      <div class="answer-text">Up and down, especially around my cycle</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated,Hormone-Sensitive">
+      <div class="answer-text">Flat in the mornings, better in the afternoons</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Stressed & Overloaded,Hormone-Sensitive">
+      <div class="answer-text">I struggle to feel better even after I exercise</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-section" data-question="3">
+    <div class="question-title">Q3: What best describes your training history?</div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">Mostly cardio like walking, cycling</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">I'm new or getting back after a break</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="High-Performer,Metabolically Efficient">
+      <div class="answer-text">I usually train 3–4 times a week</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="High-Performer,Metabolically Efficient">
+      <div class="answer-text">Regular strength/resistance workouts</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated,Stressed & Overloaded">
+      <div class="answer-text">I've tried it all, but nothing really sticks</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-section" data-question="4">
+    <div class="question-title">Q4: How does your body usually respond to exercise?</div>
+    <div class="answer-card" data-body-types="Metabolically Efficient">
+      <div class="answer-text">I feel great and recover well</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Hormone-Sensitive,Stressed & Overloaded">
+      <div class="answer-text">I feel bloated, inflamed, or overly exhausted</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">I lose weight fast but gain it back</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">I don't see or feel changes quickly</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="High-Performer,Stressed & Overloaded">
+      <div class="answer-text">I start strong but plateau halfway through</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-section" data-question="5">
+    <div class="question-title">Q5: How much time do you realistically have each day to train?</div>
+    <div class="answer-card" data-body-types="Stressed & Overloaded,Under-Activated">
+      <div class="answer-text">Less than 20 minutes</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Stressed & Overloaded">Stressed & Overloaded</span>
+          <span class="program-label" data-program="Stressed & Overloaded">Weightloss Express</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="Under-Activated">
+      <div class="answer-text">20–30 minutes</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Under-Activated">Under-Activated</span>
+          <span class="program-label" data-program="Under-Activated">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-card" data-body-types="High-Performer,Metabolically Efficient,Hormone-Sensitive">
+      <div class="answer-text">30+ minutes</div>
+      <div class="body-types">
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="High-Performer">High-Performer</span>
+          <span class="program-label" data-program="High-Performer">Shape and Sculpt</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Metabolically Efficient">Metabolically Efficient</span>
+          <span class="program-label" data-program="Metabolically Efficient">Strength and Tone</span>
+        </div>
+        <div class="body-type-item">
+          <span class="body-type-tag" data-type="Hormone-Sensitive">Hormone-Sensitive</span>
+          <span class="program-label" data-program="Hormone-Sensitive">Weightloss Reset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentFilter = 'all';
+  
+  function filterByBodyType(bodyType) {
+    currentFilter = bodyType;
+    
+    // Update button states
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.textContent.includes(bodyType) || (bodyType === 'all' && btn.textContent === 'Show All')) {
+        btn.classList.add('active');
+      }
+    });
+    
+    // Filter answer cards
+    const answerCards = document.querySelectorAll('.answer-card');
+    answerCards.forEach(card => {
+      const bodyTypes = card.getAttribute('data-body-types').split(',');
+      const matches = bodyType === 'all' || bodyTypes.includes(bodyType);
+      
+      if (matches) {
+        card.classList.remove('hidden', 'faded');
+        if (bodyType !== 'all') {
+          card.classList.add('highlighted');
+        } else {
+          card.classList.remove('highlighted');
+        }
+      } else {
+        card.classList.add('faded');
+        card.classList.remove('highlighted');
+      }
+    });
+  }
+  
+  // Initialize with "Show All" active
+  document.querySelector('.filter-btn').classList.add('active');
+</script>
+
+</body>
+</html>
